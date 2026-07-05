@@ -5,25 +5,26 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-tight transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-solar/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-300",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-mono text-xs font-bold uppercase tracking-[0.18em] transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-royal focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        solar:
-          "bg-solar text-ink shadow-[0_0_0_1px_rgba(251,210,126,0.5),0_18px_50px_-12px_rgba(240,169,60,0.55)] hover:bg-solar-bright hover:shadow-[0_0_0_1px_rgba(251,210,126,0.8),0_22px_60px_-10px_rgba(240,169,60,0.7)] hover:-translate-y-0.5 [&_svg]:group-hover:translate-x-0.5",
-        outline:
-          "border border-line text-parchment hover:border-solar/60 hover:text-solar-bright hover:bg-white/[0.03]",
-        ghost: "text-parchment/80 hover:text-parchment hover:bg-white/[0.04]",
+        ink: "border-2 border-ink bg-ink text-paper hover:-translate-y-0.5 hover:border-royal hover:bg-royal",
+        butter:
+          "border-2 border-ink bg-butter text-ink shadow-[4px_4px_0_0_var(--color-ink)] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-ink)]",
+        paper:
+          "border-2 border-ink bg-paper text-ink hover:-translate-y-0.5 hover:bg-butter",
+        ghost: "text-ink/70 hover:text-ink",
       },
       size: {
         default: "h-11 px-6",
-        lg: "h-13 px-8 text-[0.95rem]",
-        sm: "h-9 px-4 text-xs",
+        lg: "h-13 px-8",
+        sm: "h-9 px-4",
         icon: "size-10",
       },
     },
     defaultVariants: {
-      variant: "solar",
+      variant: "ink",
       size: "default",
     },
   }
@@ -43,7 +44,7 @@ function Button({
   return (
     <Comp
       data-slot="button"
-      className={cn("group", buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />
   );

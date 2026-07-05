@@ -1,6 +1,31 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import {
+  Anton,
+  Archivo,
+  Geist,
+  Geist_Mono,
+  Permanent_Marker,
+} from "next/font/google";
 import "./globals.css";
+
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  weight: ["700", "900"],
+  style: ["normal", "italic"],
+});
+
+const marker = Permanent_Marker({
+  variable: "--font-marker-face",
+  subsets: ["latin"],
+  weight: "400",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,22 +37,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
 export const metadata: Metadata = {
-  title: "Meridian — Find your meridian.",
+  title: "Meridian — Wake up to qualified leads",
   description:
-    "Meridian is a marketing agency that takes ambitious brands to their highest point. Strategy, brand, performance, and digital — aligned on one line.",
+    "Meridian is a full-service branding and marketing agency for real estate operators. Social, paid ads, email, YouTube, and short-form — strategy-led and produced in-house.",
   metadataBase: new URL("https://meridian.agency"),
   openGraph: {
-    title: "Meridian — Find your meridian.",
+    title: "Meridian — Wake up to qualified leads",
     description:
-      "We take ambitious brands to their highest point. Strategy, brand, performance, and digital — aligned on one line.",
+      "Full-service branding and marketing for real estate operators ready to scale.",
     type: "website",
   },
 };
@@ -40,9 +58,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${anton.variable} ${archivo.variable} ${marker.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-ink text-parchment">
+      <body className="min-h-full flex flex-col bg-paper text-ink">
         {children}
       </body>
     </html>
